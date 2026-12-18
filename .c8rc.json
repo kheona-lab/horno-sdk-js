@@ -1,0 +1,7 @@
+{
+  "all": true,
+  "src": ["dist"],
+  "include": ["dist/**/*.js"],
+  "exclude": ["dist/**/*.d.ts", "dist/types.js"],
+  "reporter": ["text", "lcov"]
+}

@@ -1,0 +1,5 @@
+*.md
+.github/workflows/kskill-*.yml
+CHANGELOG.md
+dist
+coverage

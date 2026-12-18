@@ -1,0 +1,66 @@
+{
+  "name": "horno-js",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Send a product's activity to Horno from a website, a React app or a Node.js server: events, who the customers are, the lists they are on.",
+  "license": "MIT",
+  "type": "module",
+  "sideEffects": false,
+  "engines": {
+    "node": ">=20"
+  },
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./react": {
+      "types": "./dist/react.d.ts",
+      "default": "./dist/react.js"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "peerDependencies": {
+    "react": ">=18"
+  },
+  "peerDependenciesMeta": {
+    "react": {
+      "optional": true
+    }
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit && tsc -p tests/tsconfig.json",
+    "lint": "eslint . --max-warnings=0",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "pretest": "npm run build",
+    "test": "c8 node --test --test-reporter=spec \"tests/**/*.test.ts\"",
+    "coverage": "npm test",
+    "coverage:check": "c8 check-coverage --lines 99 --branches 95 --functions 100",
+    "knip": "knip --config knip.config.mjs",
+    "depcruise": "depcruise src --config .dependency-cruiser.cjs",
+    "smoke": "npm run build && node scripts/smoke.mjs"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "c8": "^12.0.0",
+    "dependency-cruiser": "^18.9.1",
+    "eslint": "^10.17.0",
+    "globals": "^17.15.0",
+    "kheona-skill": "github:kheona-lab/kheona-skill#v2.21.1",
+    "knip": "^6.56.2",
+    "prettier": "^3.10.2",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "typescript": "~6.0.2",
+    "typescript-eslint": "^8.76.0"
+  }
+}

@@ -1,0 +1,9 @@
+node_modules
+dist/
+coverage/
+.c8_output/
+*.log
+# Local environment files (kheona-skill K5.1): never committed; only an .env.example template may be
+.env
+.env.*
+!.env.example
