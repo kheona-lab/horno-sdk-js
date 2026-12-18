@@ -2,7 +2,7 @@
 
 Client library that sends a product's activity to Horno ([kheona-lab/horno](https://github.com/kheona-lab/horno)): events, identities, lists, messages. One class for browsers and Node.js, plus a React entry. Usage: [README.md](README.md).
 
-**Status (2026-12-18): first version, bootstrap phase (`.kheona.json`), not published.** `package.json` has `"private": true`. Publishing to npm is to decide with Horno's open-source launch (kheona K2.7: internal only for now).
+**Status (2026-12-18): first release 0.1.0 (Guillaume's choice); before 1.0, a feature moves the minor number (`bump-minor-pre-major`). Not published.** `package.json` has `"private": true`. Publishing to npm is to decide with Horno's open-source launch (kheona K2.7: internal only for now).
 
 ## Decisions
 
@@ -37,7 +37,7 @@ Client library that sends a product's activity to Horno ([kheona-lab/horno](http
 
 ## State
 
-- **Tests:** 37, all passing. Coverage 99.8% of lines, 95.5% of branches (`dist/types.js`, type-only, excluded). The floor in `coverage:check` (99, 95, 100) is the measured figure; reported, not enforced, while in bootstrap.
+- **Tests:** 37, all passing. Coverage 99.8% of lines, 95.5% of branches (`dist/types.js`, type-only, excluded). The floor in `coverage:check` (99, 95, 100) is the measured figure, enforced by CI.
 - **Live check passed against a local Horno on 2026-12-18:** events and identify with a collect-only key; that key refused on lists; subscribe, of, unsubscribe and counts; a message; one customer row in the end.
 - **UNVERIFIED:**
   - in a real browser: keepalive on page hide, `localStorage`, CORS from another origin. Tested with a stand-in page, and CORS headers checked by Horno's `tests/lists.ts`.

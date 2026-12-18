@@ -7,5 +7,7 @@
       "changelog-path": "CHANGELOG.md",
       "extra-files": ["src/version.ts"]
     }
-  }
+  },
+  "bump-minor-pre-major": true,
+  "bump-patch-for-minor-pre-major": false
 }
