@@ -50,6 +50,9 @@ Client library that sends a product's activity to Horno ([kheona-lab/horno](http
 
 ## Open
 
+- "Notify the forks" fails on each push to `main` until the token broker lists this repository: [kheona-lab/infra#114](https://github.com/kheona-lab/infra/issues/114). No fork exists, so nothing is lost meanwhile.
+- Tags carry the package name (`horno-js-v0.1.0`), as release-please does by default.
+
 - iOS, Android and Flutter libraries (proposed in Horno's notes).
 - An event plan in Horno: names, properties, owners.
 - Rate limits on Horno's collect endpoints, with the hosting ([kheona-lab/infra#113](https://github.com/kheona-lab/infra/issues/113)).
