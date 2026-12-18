@@ -3,11 +3,12 @@
   "release-type": "node",
   "packages": {
     ".": {
-      "package-name": "horno-js",
+      "package-name": "horno-sdk",
       "changelog-path": "CHANGELOG.md",
       "extra-files": ["src/version.ts"]
     }
   },
   "bump-minor-pre-major": true,
-  "bump-patch-for-minor-pre-major": false
+  "bump-patch-for-minor-pre-major": false,
+  "last-release-sha": "f554393dd217f9b3a10c598bd1ffcb5ab4958706"
 }

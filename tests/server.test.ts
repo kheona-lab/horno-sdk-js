@@ -28,7 +28,7 @@ describe('events from a server', () => {
     assert.ok(s);
     assert.equal(s.url, 'https://horno.example/api/v1/events');
     assert.equal(s.headers.authorization, 'Bearer hrn_test');
-    assert.equal(s.headers['user-agent'], `horno-js/${VERSION} (node ${process.version})`);
+    assert.equal(s.headers['user-agent'], `horno-sdk-js/${VERSION} (node ${process.version})`);
     assert.equal(s.headers['x-client'], undefined);
     const [e] = (s.body as { events: Record<string, unknown>[] }).events;
     assert.deepEqual({ ...e, id: typeof e?.id }, { id: 'string', name: 'Paid', properties: { amount: 49 }, occurredAt: '2026-12-18T09:00:00.000Z', userId: 'u-1' });
@@ -140,7 +140,7 @@ describe('when Horno cannot take them', () => {
     const { horno, errors } = make({}, fakeHorno([{ status: 200, body: { nothing: true } }]));
     horno.track('A', {}, { userId: 'u' });
     assert.deepEqual(await horno.flush(), { sent: 0, failed: 1 });
-    assert.match(errors[0] ?? '', /form this version of horno-js does not know/);
+    assert.match(errors[0] ?? '', /form this version of horno-sdk-js does not know/);
   });
 
   it('names the status when Horno answers without JSON', async () => {

@@ -23,7 +23,7 @@ describe('in a browser', () => {
     horno.track('Opened pricing');
     await horno.flush();
     const s = h.sent[0];
-    assert.equal(s?.headers['x-client'], `horno-js/${VERSION} (browser)`);
+    assert.equal(s?.headers['x-client'], `horno-sdk-js/${VERSION} (browser)`);
     assert.equal(s?.headers['user-agent'], undefined);
     assert.equal(h.events()[0] && (h.events()[0] as unknown as { deviceId: string }).deviceId, horno.deviceId);
   });

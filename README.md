@@ -1,4 +1,4 @@
-# horno-js
+# horno-sdk-js
 
 Send a product's activity to [Horno](https://github.com/kheona-lab/horno): who the customers are, what they do, which lists they are on. One library for a website, a React app and a Node.js server. No dependencies.
 
@@ -18,7 +18,7 @@ Never put a key that can read or write in a page: anyone could read it.
 ## In a website
 
 ```js
-import { Horno } from 'horno-js';
+import { Horno } from 'horno-sdk';
 
 export const horno = new Horno({ key: 'hrn_…', url: 'https://horno.example.com' });
 
@@ -55,7 +55,7 @@ horno.consent('granted'); // or 'denied'
 Create the client once, outside components, then:
 
 ```jsx
-import { HornoProvider, useHorno, usePageView } from 'horno-js/react';
+import { HornoProvider, useHorno, usePageView } from 'horno-sdk/react';
 
 <HornoProvider client={horno}><App /></HornoProvider>;
 
@@ -69,7 +69,7 @@ function Pricing() {
 ## On a server (Node.js 20 or later)
 
 ```js
-import { Horno } from 'horno-js';
+import { Horno } from 'horno-sdk';
 
 const horno = new Horno({ key: process.env.HORNO_KEY, url: process.env.HORNO_URL });
 
@@ -113,7 +113,7 @@ await horno.shutdown();
 
 ## What is sent
 
-- **Every request:** the key, and `horno-js/<version> (browser)` in `X-Client`, or `(node <version>)` in `User-Agent`. Never a user id, an email or a key.
+- **Every request:** the key, and `horno-sdk-js/<version> (browser)` in `X-Client`, or `(node <version>)` in `User-Agent`. Never a user id, an email or a key.
 - **Each event:** its id, name, properties, time; the identifiers given or remembered (`userId`, `email`, `phone`) and, in a browser, the device id.
 - **Endpoints:**
   - `/api/v1/events` and `/api/v1/identify`: the only two browsers may call.

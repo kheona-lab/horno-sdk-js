@@ -29,9 +29,9 @@ interface NodeProcess {
 
 /** How this library names itself (kheona K5.7): never a user id, an email or a key. */
 export function client(browser: boolean): string {
-  if (browser) return `horno-js/${VERSION} (browser)`;
+  if (browser) return `horno-sdk-js/${VERSION} (browser)`;
   const p = (globalThis as { process?: NodeProcess }).process;
-  return `horno-js/${VERSION} (${p?.version ? `node ${p.version}` : 'server'})`;
+  return `horno-sdk-js/${VERSION} (${p?.version ? `node ${p.version}` : 'server'})`;
 }
 
 /** One request to Horno's API. Resolves with its JSON answer; rejects with a HornoError. */

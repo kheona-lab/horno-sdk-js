@@ -1,4 +1,6 @@
-# horno-js
+# horno-sdk-js
+
+npm package `horno-sdk`. The Flutter and Dart one is [kheona-lab/horno-sdk-flutter](https://github.com/kheona-lab/horno-sdk-flutter).
 
 Client library that sends a product's activity to Horno ([kheona-lab/horno](https://github.com/kheona-lab/horno)): events, identities, lists, messages. One class for browsers and Node.js, plus a React entry. Usage: [README.md](README.md).
 
@@ -51,7 +53,8 @@ Client library that sends a product's activity to Horno ([kheona-lab/horno](http
 ## Open
 
 - "Notify the forks" fails on each push to `main` until the token broker lists this repository: [kheona-lab/infra#114](https://github.com/kheona-lab/infra/issues/114). No fork exists, so nothing is lost meanwhile.
-- Tags carry the package name (`horno-js-v0.1.0`), as release-please does by default.
+- Renamed from horno-js on 2026-12-18 (repository `horno-sdk-js`, npm name `horno-sdk`), after 0.1.0 was tagged `horno-js-v0.1.0`. `last-release-sha` in `release-please-config.json` points release-please at that release, since the new tags read `horno-sdk-v…`: remove it once 0.2.0 is out.
+- Naming across stacks: `<product>-sdk-<platform>` (`horno-sdk-js`, `horno-sdk-flutter`, `uma-sdk-flutter`).
 
 - iOS, Android and Flutter libraries (proposed in Horno's notes).
 - An event plan in Horno: names, properties, owners.

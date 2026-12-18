@@ -39,8 +39,8 @@ describe('answers', () => {
 
 describe('the name the library gives itself', () => {
   it('says the runtime, never a person', () => {
-    assert.match(client(false), /^horno-js\/\S+ \(node v\d+/);
-    assert.match(client(true), /^horno-js\/\S+ \(browser\)$/);
+    assert.match(client(false), /^horno-sdk-js\/\S+ \(node v\d+/);
+    assert.match(client(true), /^horno-sdk-js\/\S+ \(browser\)$/);
     const p = globalThis.process;
     Object.defineProperty(globalThis, 'process', { value: undefined, configurable: true, writable: true });
     try {

@@ -83,7 +83,7 @@ export class Horno {
       flushAt: Math.max(1, options.flushAt ?? 20),
       maxQueue: Math.max(1, options.maxQueue ?? 1000),
       now: options.now ?? Date.now,
-      onError: options.onError ?? ((e: Error) => console.warn(`horno-js: ${e.message}`)),
+      onError: options.onError ?? ((e: Error) => console.warn(`horno-sdk-js: ${e.message}`)),
     };
     this.#store = options.storage === false ? null : (options.storage ?? (browser ? browserStore() : null));
     this.#prefix = `horno:${fingerprint(this.#line.url + this.#line.key)}:`;

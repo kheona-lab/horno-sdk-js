@@ -16,6 +16,6 @@ const fits = (x: unknown, spec: Record<string, Check>): x is Record<string, unkn
 
 /** Horno's answer, checked against what this library relies on (kheona K3.11): never trusted as it comes. */
 export function read<T>(x: unknown, spec: Record<string, Check>, what: string): T {
-  if (!fits(x, spec)) throw new HornoError(`Horno answered ${what} in a form this version of horno-js does not know`, null, false);
+  if (!fits(x, spec)) throw new HornoError(`Horno answered ${what} in a form this version of horno-sdk-js does not know`, null, false);
   return x as T; // why: every field T names was checked by `fits` just above
 }
