@@ -4,7 +4,7 @@ npm package `horno-sdk`. The Flutter and Dart one is [kheona-lab/horno-sdk-flutt
 
 Client library that sends a product's activity to Horno ([kheona-lab/horno](https://github.com/kheona-lab/horno)): events, identities, lists, messages. One class for browsers and Node.js, plus a React entry. Usage: [README.md](README.md).
 
-**Status (2026-12-18): first release 0.1.0 (Guillaume's choice); before 1.0, a feature moves the minor number (`bump-minor-pre-major`). Not published.** `package.json` has `"private": true`. Publishing to npm is to decide with Horno's open-source launch (kheona K2.7: internal only for now).
+**Status (2026-12-18): first release 0.1.0; before 1.0, a feature moves the minor number (`bump-minor-pre-major`). Not published.** `package.json` has `"private": true`. The repository is public since 2026-12-19 (free CI minutes); publishing to npm is to decide with Horno's open-source launch.
 
 ## Decisions
 
@@ -52,10 +52,10 @@ Client library that sends a product's activity to Horno ([kheona-lab/horno](http
 
 ## Open
 
-- "Notify the forks" fails on each push to `main` until the token broker lists this repository: [kheona-lab/infra#114](https://github.com/kheona-lab/infra/issues/114). No fork exists, so nothing is lost meanwhile.
+- "Notify the forks" fails on each push to `main` until the token broker lists this repository (tracked in the organisation's infra repository). No fork exists, so nothing is lost meanwhile.
 - Renamed from horno-js on 2026-12-18 (repository `horno-sdk-js`, npm name `horno-sdk`), after 0.1.0 was tagged `horno-js-v0.1.0`. `last-release-sha` in `release-please-config.json` points release-please at that release, since the new tags read `horno-sdk-v…`: remove it once 0.2.0 is out.
-- Naming across stacks: `<product>-sdk-<platform>` (`horno-sdk-js`, `horno-sdk-flutter`, `uma-sdk-flutter`).
+- Naming across stacks: `<product>-sdk-<platform>` (`horno-sdk-js`, `horno-sdk-flutter`).
 
 - iOS, Android and Flutter libraries (proposed in Horno's notes).
 - An event plan in Horno: names, properties, owners.
-- Rate limits on Horno's collect endpoints, with the hosting ([kheona-lab/infra#113](https://github.com/kheona-lab/infra/issues/113)).
+- Rate limits on Horno's collect endpoints, with the hosting (tracked in the organisation's infra repository).
