@@ -55,7 +55,7 @@
     "dependency-cruiser": "^18.9.1",
     "eslint": "^10.17.0",
     "globals": "^17.15.0",
-    "kheona-skill": "github:kheona-lab/kheona-skill#v2.22.1",
+    "kheona-skill": "github:kheona-lab/kheona-skill#v2.22.3",
     "knip": "^6.56.2",
     "prettier": "^3.10.2",
     "react": "^19.3.1",
