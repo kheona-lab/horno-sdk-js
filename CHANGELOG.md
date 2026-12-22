@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.1.2](https://github.com/kheona-lab/horno-sdk-js/compare/horno-sdk-v0.1.1...horno-sdk-v0.1.2) (2026-12-22)
+
+
+### Bug Fixes
+
+* **deps:** TypeScript 7, linted by Oxlint ([#10](https://github.com/kheona-lab/horno-sdk-js/issues/10)) ([8c7d446](https://github.com/kheona-lab/horno-sdk-js/commit/8c7d446e6cdfb0d0cf59875da00cde7784ba6113))
+
 ## [0.1.1](https://github.com/kheona-lab/horno-sdk-js/compare/horno-sdk-v0.1.0...horno-sdk-v0.1.1) (2026-12-21)
 
 
