@@ -35,7 +35,7 @@ Client library that sends a product's activity to Horno ([kheona-lab/horno](http
 
 ## Commands
 
-`npm test` (build, then `node --test` under c8), `npm run lint`, `npm run typecheck`, `npm run format:check`, `npm run knip`, `npm run depcruise`, `npm run coverage:check`. Live: `npm run smoke` with `HORNO_URL`, `HORNO_COLLECT_KEY`, `HORNO_SERVER_KEY`.
+`npm test` (build, then `node --test` under c8), `npm run lint`, `npm run typecheck`, `npm run format:check`, `npm run knip`, `npm run depcruise`, `npm run coverage:check`. Lint is Oxlint with the shared rules, type-aware, on TypeScript 7 (which typescript-eslint does not support); `tests/` and `scripts/` are exempt from the truthiness rule only. Live: `npm run smoke` with `HORNO_URL`, `HORNO_COLLECT_KEY`, `HORNO_SERVER_KEY`.
 
 ## State
 
