@@ -10,7 +10,7 @@ Client library that sends a product's activity to Horno ([kheona-lab/horno](http
 
 - **No runtime dependency.** React is an optional peer, imported only by `src/react.ts` (enforced by `.dependency-cruiser.cjs`).
 - **MIT** (proposed). A library placed in customers' products cannot carry Horno's proposed AGPL.
-- **ESM only**, Node 20 or later for users. Development and CI run Node 26.14.0 (`.nvmrc`).
+- **ESM only**, Node 20 or later for users. Development and CI run Node 26.15.1 (`.nvmrc`).
 - **`track` and `identify` never throw.** They queue. Failures go to `onError` (default: a console warning with no customer data). `lists`, `messages` and `forms` answer at once and reject with `HornoError`.
 - **Every answer from Horno is checked** (`src/check.ts`, kheona K3.11) before it is used.
 - **Browser:** the client names itself in `X-Client`, since a page cannot set `User-Agent`, which would also break the CORS preflight. Node uses `User-Agent`.
