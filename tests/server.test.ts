@@ -223,7 +223,7 @@ describe('calls that answer at once', () => {
     await horno.messages.record({ userId: 'u', direction: 'in', channel: 'chat', body: 'Help' });
     assert.equal((await horno.forms.link({ userId: 'u', form: 'feedback' })).url, 'https://horno.example/p/feedback?as=x');
     assert.deepEqual(h.sent[0]?.body, { id: 'welcome-1', email: 'a@example.com', direction: 'out', channel: 'email', subject: 'Welcome', body: 'Hello', occurredAt: '2026-12-01T10:00:00.000Z' });
-    assert.equal(typeof (h.sent[1]?.body as { id: unknown }).id, 'string');
+    assert.equal(typeof (h.sent[1]?.body as { id: unknown } | undefined)?.id, 'string');
     assert.deepEqual(h.sent[2]?.body, { userId: 'u', form: 'feedback' });
   });
 });

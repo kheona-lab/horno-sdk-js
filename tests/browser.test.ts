@@ -24,7 +24,7 @@ describe('in a browser', () => {
     await horno.flush();
     const s = h.sent[0];
     assert.equal(s?.headers['x-client'], `horno-sdk-js/${VERSION} (browser)`);
-    assert.equal(s?.headers['user-agent'], undefined);
+    assert.equal(s.headers['user-agent'], undefined);
     assert.equal(h.events()[0] && (h.events()[0] as unknown as { deviceId: string }).deviceId, horno.deviceId);
   });
 
@@ -36,7 +36,7 @@ describe('in a browser', () => {
     await horno.flush();
     const [before, , after] = h.sent;
     assert.deepEqual(h.sent[1]?.body, { userId: 'u-7', email: 'ana@example.com', name: 'Ana', deviceId: horno.deviceId });
-    const one = (s: typeof before) => (s?.body as { events: Record<string, unknown>[] }).events[0];
+    const one = (s: typeof before) => (s?.body as { events: Record<string, unknown>[] } | undefined)?.events[0];
     assert.equal(one(before)?.userId, undefined);
     assert.equal(one(after)?.userId, 'u-7');
     assert.equal(one(after)?.email, 'ana@example.com');

@@ -207,7 +207,7 @@ export class Horno {
   async flush(o: { keepalive?: boolean } = {}): Promise<FlushResult> {
     while (this.#sending) {
       const first = await this.#sending; // another flush is under way: one at a time, or the same events would leave twice
-      if (!this.#queue.length) return first;
+      if (this.#queue.length === 0) return first;
     }
     this.#sending = this.#send(o.keepalive === true);
     try {
@@ -230,7 +230,7 @@ export class Horno {
   async #send(keepalive: boolean): Promise<FlushResult> {
     const done: FlushResult = { sent: 0, failed: 0 };
     if (this.#consent !== 'granted' || (!keepalive && this.#o.now() < this.#retryAt)) return done;
-    while (this.#queue.length) {
+    while (this.#queue.length > 0) {
       const head = this.#queue[0];
       if (!head) break;
       const stop = this.#queue.findIndex((x) => x.kind !== 'event');

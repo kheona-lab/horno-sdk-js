@@ -13,12 +13,13 @@ export function fakeHorno(answers: Answer[] = []) {
   const sent: Sent[] = [];
   const fetch = async (url: string | URL | Request, init: RequestInit = {}): Promise<Response> => {
     const body: unknown = typeof init.body === 'string' ? JSON.parse(init.body) : undefined;
-    sent.push({ url: String(url), method: init.method ?? 'GET', headers: init.headers as Record<string, string>, body, keepalive: init.keepalive === true });
+    const address = url instanceof Request ? url.url : url.toString();
+    sent.push({ url: address, method: init.method ?? 'GET', headers: init.headers as Record<string, string>, body, keepalive: init.keepalive === true });
     const a = answers.shift();
     if (a === 'down') throw new TypeError('fetch failed');
     if (a === 'not json') return new Response('<html>Bad gateway</html>', { status: 502 });
     if (a) return Response.json(a.body ?? {}, { status: a.status });
-    const path = new URL(String(url)).pathname;
+    const path = new URL(address).pathname;
     if (path === '/api/v1/identify') return Response.json({ recordId: 'row-1', merged: 0, conflict: false });
     const events = (body as { events?: unknown[] } | undefined)?.events;
     return Response.json({ accepted: events?.length ?? 0, duplicates: 0 });
