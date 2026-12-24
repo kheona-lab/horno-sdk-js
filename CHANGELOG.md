@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.1.3](https://github.com/kheona-lab/horno-sdk-js/compare/horno-sdk-v0.1.2...horno-sdk-v0.1.3) (2026-12-24)
+
+
+### Bug Fixes
+
+* **deps:** lock file maintenance ([#12](https://github.com/kheona-lab/horno-sdk-js/issues/12)) ([35a02fe](https://github.com/kheona-lab/horno-sdk-js/commit/35a02fee3fd35a676090f49d72f9fb9b741f6f29))
+
 ## [0.1.2](https://github.com/kheona-lab/horno-sdk-js/compare/horno-sdk-v0.1.1...horno-sdk-v0.1.2) (2026-12-22)
 
 
