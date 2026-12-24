@@ -1,6 +1,6 @@
 {
   "name": "horno-sdk",
-  "version": "0.1.2",
+  "version": "0.1.3",
   "private": true,
   "description": "Send a product's activity to Horno from a website, a React app or a Node.js server: events, who the customers are, the lists they are on.",
   "license": "MIT",
